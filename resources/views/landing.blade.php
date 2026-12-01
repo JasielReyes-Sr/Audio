@@ -64,7 +64,7 @@
         </div>
     </section>
 
-    {{-- 6. Galería de fotografías y videos de trabajos realizados --}}
+{{-- 6. Galería de fotografías de trabajos realizados --}}
     <section id="galeria" class="py-5">
         <div class="container">
             <h2 class="text-center mb-4">Galería de trabajos realizados</h2>
@@ -75,24 +75,17 @@
                              alt="Trabajo realizado {{ $i }}">
                     </div>
                 @endforeach
-                @foreach ([1, 2] as $v)
-                    <div class="col-12 col-md-6">
-                        <video controls class="w-100 rounded">
-                            <source src="{{ asset('videos/muestra' . $v . '.mp4') }}" type="video/mp4">
-                        </video>
-                    </div>
-                @endforeach
             </div>
         </div>
-    </section>
+    </section>        
 
     {{-- 7. Información de contacto + 9. Enlaces a redes sociales --}}
     <section id="contacto" class="py-5 bg-light">
         <div class="container text-center">
             <h2 class="mb-4">Contacto</h2>
-            <p class="mb-1"><strong>Teléfono:</strong> 9999-9999</p>
-            <p class="mb-1"><strong>Correo:</strong> contacto@productora.com</p>
-            <p class="mb-4"><strong>Dirección:</strong> Col. Ejemplo, Tegucigalpa, Honduras</p>
+            <p class="mb-1"><strong>Teléfono:</strong> 8822-8509</p>
+            <p class="mb-1"><strong>Correo:</strong> kings@productora.com</p>
+            <p class="mb-4"><strong>Dirección:</strong> Centro, La Ceiba, Honduras</p>
 
             <p class="mb-2"><strong>Redes sociales</strong></p>
             <a href="https://www.facebook.com/" target="_blank" class="btn btn-outline-dark me-2">Facebook</a>

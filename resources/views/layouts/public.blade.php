@@ -13,7 +13,7 @@
         <div class="container">
             <a class="navbar-brand" href="{{ route('landing') }}">
                 <img src="{{ asset('images/logo.png') }}" alt="Logo" height="32" class="me-2">
-                Productora Audiovisual
+            KING Audiovisual
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
@@ -36,8 +36,8 @@
     <footer class="bg-dark text-light py-4">
         <div class="container text-center">
             <p class="mb-1">Productora Audiovisual y Agencia de Contenido Digital</p>
-            <p class="mb-1">Col. Ejemplo, Tegucigalpa, Honduras</p>
-            <p class="mb-0">Tel. 9999-9999 | contacto@productora.com</p>
+            <p class="mb-1">El Centro, Tegucigalpa, Honduras</p>
+            <p class="mb-0">Tel. 88228509 | King@productora.com</p>
         </div>
     </footer>
 
