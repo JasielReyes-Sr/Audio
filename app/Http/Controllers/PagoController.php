@@ -2,65 +2,53 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PagoRequest;
 use App\Models\pago;
-use App\Http\Requests\StorepagoRequest;
-use App\Http\Requests\UpdatepagoRequest;
+use App\Models\proyecto;
 
 class PagoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $pagos = pago::with('proyecto.cliente')
+            ->orderBy('fecha_pago', 'desc')
+            ->paginate(10);
+
+        return view('pagos.index', compact('pagos'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $proyectos = proyecto::with('cliente')->get();
+
+        return view('pagos.create', compact('proyectos'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StorepagoRequest $request)
+    public function store(PagoRequest $request)
     {
-        //
+        pago::create($request->validated());
+
+        return redirect()->route('pagos.index')->with('success', 'Pago registrado correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(pago $pago)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(pago $pago)
     {
-        //
+        $proyectos = proyecto::with('cliente')->get();
+
+        return view('pagos.edit', compact('pago', 'proyectos'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdatepagoRequest $request, pago $pago)
+    public function update(PagoRequest $request, pago $pago)
     {
-        //
+        $pago->update($request->validated());
+
+        return redirect()->route('pagos.index')->with('success', 'Pago actualizado correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(pago $pago)
     {
-        //
+        $pago->delete();
+
+        return redirect()->route('pagos.index')->with('success', 'Pago eliminado correctamente.');
     }
 }
