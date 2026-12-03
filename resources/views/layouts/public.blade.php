@@ -43,7 +43,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-        <style>
+    <style>
         :root {
             --negro: #0a0a0a;
             --negro-alterno: #121212;
@@ -89,9 +89,7 @@
             border-radius: 50px;
             letter-spacing: .5px;
         }
-    </style>
 
-    
         section.py-5 {
             padding-top: 5rem !important;
             padding-bottom: 5rem !important;
@@ -186,3 +184,6 @@
             border-top: 3px solid var(--rojo);
         }
         footer p { font-size: .9rem; color: rgba(255, 255, 255, .75); }
+    </style>
+</body>
+</html>
