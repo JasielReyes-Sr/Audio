@@ -69,4 +69,19 @@ class EquipoController extends Controller
             'cantidad_disponible.lte' => 'La cantidad disponible no puede ser mayor a la cantidad total.',
         ];
     }
+
+        public function edit(Equipo $equipo)
+    {
+        return view('equipos.edit', compact('equipo'));
+    }
+
+    public function update(Request $request, Equipo $equipo)
+    {
+        $datos = $request->validate($this->reglas(), $this->mensajes());
+
+        $equipo->update($datos);
+
+        return redirect()->route('equipos.index')
+            ->with('success', 'Equipo actualizado correctamente.');
+    }
 }
