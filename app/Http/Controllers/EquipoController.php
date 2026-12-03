@@ -26,4 +26,47 @@ class EquipoController extends Controller
 
         return view('equipos.index', compact('equipos', 'categorias'));
     }
+
+        public function create()
+    {
+        return view('equipos.create');
+    }
+
+    public function store(Request $request)
+    {
+        $datos = $request->validate($this->reglas(), $this->mensajes());
+
+        Equipo::create($datos);
+
+        return redirect()->route('equipos.index')
+            ->with('success', 'Equipo registrado correctamente.');
+    }
+
+    // Reglas de validación (las usan store y update)
+    private function reglas()
+    {
+        return [
+            'nombre'              => 'required|string|max:255',
+            'categoria'           => 'required|string|max:255',
+            'descripcion'         => 'nullable|string',
+            'cantidad_total'      => 'required|integer|min:0',
+            'cantidad_disponible' => 'required|integer|min:0|lte:cantidad_total',
+            'precio_alquiler'     => 'required|numeric|min:0',
+            'estado'              => 'required|in:Activo,Inactivo',
+        ];
+    }
+
+    private function mensajes()
+    {
+        return [
+            'required'                => 'El campo :attribute es obligatorio.',
+            'string'                  => 'El campo :attribute debe ser texto.',
+            'max'                     => 'El campo :attribute no puede tener más de :max caracteres.',
+            'integer'                 => 'El campo :attribute debe ser un número entero.',
+            'numeric'                 => 'El campo :attribute debe ser un número.',
+            'min'                     => 'El campo :attribute no puede ser menor a :min.',
+            'in'                      => 'El valor de :attribute no es válido.',
+            'cantidad_disponible.lte' => 'La cantidad disponible no puede ser mayor a la cantidad total.',
+        ];
+    }
 }
