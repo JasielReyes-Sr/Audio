@@ -2,65 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\equipo;
-use App\Http\Requests\StoreequipoRequest;
-use App\Http\Requests\UpdateequipoRequest;
+use App\Http\Controllers\EquipoController;
+use App\Models\Equipo;
+use Illuminate\Http\Request;
 
 class EquipoController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
-        //
-    }
+        $query = Equipo::query();
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        if ($request->filled('buscar')) {
+            $query->where('nombre', 'like', '%' . $request->buscar . '%');
+        }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreequipoRequest $request)
-    {
-        //
-    }
+        if ($request->filled('categoria')) {
+            $query->where('categoria', $request->categoria);
+        }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(equipo $equipo)
-    {
-        //
-    }
+        $equipos = $query->orderBy('nombre')->paginate(10)->withQueryString();
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(equipo $equipo)
-    {
-        //
-    }
+        $categorias = Equipo::select('categoria')->distinct()->orderBy('categoria')->pluck('categoria');
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateequipoRequest $request, equipo $equipo)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(equipo $equipo)
-    {
-        //
+        return view('equipos.index', compact('equipos', 'categorias'));
     }
 }
