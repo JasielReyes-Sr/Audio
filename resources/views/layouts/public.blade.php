@@ -90,3 +90,99 @@
             letter-spacing: .5px;
         }
     </style>
+
+    
+        section.py-5 {
+            padding-top: 5rem !important;
+            padding-bottom: 5rem !important;
+        }
+
+        #servicios, #galeria {
+            background: var(--negro) !important;
+            color: var(--texto-claro);
+        }
+        #paquetes, #contacto {
+            background: var(--negro-alterno) !important;
+            color: var(--texto-claro);
+        }
+        #servicios h1, #servicios h2, #servicios h3, #servicios h4, #servicios h5,
+        #paquetes h1, #paquetes h2, #paquetes h3, #paquetes h4, #paquetes h5,
+        #galeria h1, #galeria h2, #galeria h3, #galeria h4, #galeria h5,
+        #contacto h1, #contacto h2, #contacto h3, #contacto h4, #contacto h5,
+        #servicios strong, #paquetes strong, #contacto strong {
+            color: #fff !important;
+        }
+        #servicios p, #paquetes p, #paquetes li, #contacto p, #contacto li,
+        .text-muted, .text-dark {
+            color: var(--texto-claro) !important;
+        }
+
+        .titulo-seccion {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .titulo-seccion::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--rojo);
+            margin: .75rem auto 0;
+            border-radius: 2px;
+        }
+
+        .card {
+            background: var(--gris-oscuro) !important;
+            color: var(--texto-claro);
+            border: 0;
+            border-top: 4px solid var(--rojo);
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .6);
+            transition: transform .25s, box-shadow .25s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 26px rgba(193, 18, 31, .3);
+        }
+        .card-title { font-weight: 700; color: #fff !important; }
+        .precio-paquete, .precio-paquete strong { font-size: 1.25rem; color: var(--rojo-hover) !important; }
+        #paquetes ul { padding-left: 1.1rem; }
+
+        .btn-primary,
+        #contacto .btn,
+        #contacto a.btn-outline-dark {
+            background: var(--rojo) !important;
+            border: 2px solid var(--rojo) !important;
+            color: #fff !important;
+            font-weight: 600;
+        }
+        .btn-primary:hover,
+        #contacto .btn:hover,
+        #contacto a.btn-outline-dark:hover {
+            background: var(--rojo-hover) !important;
+            border-color: var(--rojo-hover) !important;
+            color: #fff !important;
+        }
+        #contacto .btn {
+            border-radius: 50px;
+            padding: .5rem 1.4rem;
+        }
+
+        .galeria-img {
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+            transition: transform .3s, filter .3s;
+        }
+        .galeria-img:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.1);
+        }
+
+        footer {
+            background: var(--negro) !important;
+            border-top: 3px solid var(--rojo);
+        }
+        footer p { font-size: .9rem; color: rgba(255, 255, 255, .75); }
