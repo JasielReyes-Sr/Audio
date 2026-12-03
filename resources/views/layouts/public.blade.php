@@ -42,5 +42,51 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+
+        <style>
+        :root {
+            --negro: #0a0a0a;
+            --negro-alterno: #121212;
+            --gris-oscuro: #1a1a1a;
+            --rojo: #c1121f;
+            --rojo-hover: #e01e2d;
+            --texto-claro: #c9c9c9;
+        }
+
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 70px; }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--negro);
+        }
+
+        .navbar {
+            background: var(--negro) !important;
+            border-bottom: 3px solid var(--rojo);
+        }
+        .navbar-brand { font-weight: 700; letter-spacing: .5px; }
+        .nav-link {
+            text-transform: uppercase;
+            font-size: .85rem;
+            letter-spacing: 1px;
+        }
+        .nav-link:hover { color: var(--rojo-hover) !important; }
+
+        #inicio h1 {
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .7);
+        }
+        #inicio .lead {
+            max-width: 640px;
+            margin: 1rem auto 2rem;
+            color: rgba(255, 255, 255, .85);
+        }
+        #inicio .btn {
+            padding: .8rem 2.2rem;
+            border-radius: 50px;
+            letter-spacing: .5px;
+        }
+    </style>
