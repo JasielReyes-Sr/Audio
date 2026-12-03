@@ -42,7 +42,7 @@ class EquipoController extends Controller
             ->with('success', 'Equipo registrado correctamente.');
     }
 
-    // Reglas de validación (las usan store y update)
+
     private function reglas()
     {
         return [
@@ -83,5 +83,13 @@ class EquipoController extends Controller
 
         return redirect()->route('equipos.index')
             ->with('success', 'Equipo actualizado correctamente.');
+    }
+
+        public function destroy(Equipo $equipo)
+    {
+        $equipo->delete();
+
+        return redirect()->route('equipos.index')
+            ->with('success', 'Equipo eliminado correctamente.');
     }
 }
