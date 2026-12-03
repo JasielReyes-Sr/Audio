@@ -8,7 +8,7 @@
     <section id="inicio" class="text-white text-center d-flex align-items-center"
              style="min-height: 100vh; background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('{{ asset('images/hero.jpg') }}') center/cover, #212529;">
         <div class="container">
-            <h1 class="display-4 fw-bold">Productora Audiovisual</h1>
+            <h1 class="display-4 fw-bold">KING AUDIOVISUAL</h1>
             <p class="lead">Empresa dedicada a la producción audiovisual y creación de contenido digital.</p>
             <a href="mailto:contacto@productora.com?subject=Solicitud de información o cotización"
                class="btn btn-primary btn-lg">Solicitar información o cotización</a>
