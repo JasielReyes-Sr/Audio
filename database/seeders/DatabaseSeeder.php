@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             'name' => 'Administrador',
             'email' => 'admin@productora.com',
             'password' => Hash::make('admin12345'),
+            'role' => 'admin',
         ]);
 
         $this->call([

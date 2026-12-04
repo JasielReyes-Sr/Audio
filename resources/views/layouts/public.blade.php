@@ -19,12 +19,33 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#paquetes">Paquetes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#paquetes">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#galeria">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#contacto">Contacto</a></li>
+
+                    {{-- Sesión: iniciar sesión / panel / cerrar sesión --}}
+                    @guest
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn btn-primary btn-sm px-3" href="{{ route('login') }}">Iniciar sesión</a>
+                        </li>
+                    @else
+                        @if (auth()->user()->role === 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('dashboard') }}">Ir al panel</a>
+                            </li>
+                        @endif
+                        <li class="nav-item ms-lg-3">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-light btn-sm px-3">
+                                    Cerrar sesión ({{ auth()->user()->name }})
+                                </button>
+                            </form>
+                        </li>
+                    @endguest
                 </ul>
             </div>
         </div>
