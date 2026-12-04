@@ -20,11 +20,11 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#paquetes">Paquetes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#paquetes">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#galeria">Galería</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('landing') }}#contacto">Contacto</a></li>
                 </ul>
             </div>
         </div>

@@ -33,6 +33,9 @@
                     <p class="text-center">No hay servicios disponibles.</p>
                 @endforelse
             </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('landing.servicios') }}" class="btn btn-primary">Ver más</a>
+            </div>
         </div>
     </section>
 
@@ -60,6 +63,9 @@
                 @empty
                     <p class="text-center">No hay paquetes disponibles.</p>
                 @endforelse
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ route('landing.paquetes') }}" class="btn btn-primary">Ver más</a>
             </div>
         </div>
     </section>
