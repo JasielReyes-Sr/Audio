@@ -1,10 +1,18 @@
 <?php
 
-use App\Http\Controllers\LandingController;
-use App\Http\Controllers\PagoController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PagoController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
 Route::get('/nuestros-paquetes', [LandingController::class, 'paquetes'])->name('landing.paquetes');
-Route::resource('pagos', PagoController::class)->except('show');
+
+Auth::routes(['register' => false, 'reset' => false, 'verify' => false, 'confirm' => false]);
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::resource('pagos', PagoController::class)->except('show');
+});
