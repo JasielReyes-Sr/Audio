@@ -1,7 +1,14 @@
 <?php
 
-use App\Http\Controllers\LandingController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LandingController;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
-Route::resource('equipos', EquipoController::class)->only(['index']);
+
+Auth::routes(['register' => false, 'reset' => false, 'verify' => false, 'confirm' => false]);
+
+Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+});
