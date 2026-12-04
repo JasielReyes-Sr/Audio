@@ -1,7 +1,8 @@
-<h1>Dashboard</h1>
-<p>Hola, {{ auth()->user()->name }}</p>
+@extends('layouts.admin')
 
-<form method="POST" action="{{ route('logout') }}">
-    @csrf
-    <button type="submit">Cerrar sesión</button>
-</form>
+@section('title', 'Dashboard')
+
+@section('content')
+    <h1 class="h3 mb-3">Dashboard</h1>
+    <p>Bienvenido, {{ auth()->user()->name }}.</p>
+@endsection
