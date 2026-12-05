@@ -5,15 +5,32 @@ namespace App\Http\Controllers;
 use App\Models\cliente;
 use App\Http\Requests\StoreclienteRequest;
 use App\Http\Requests\UpdateclienteRequest;
+use Illuminate\Http\Request;
+
 
 class ClienteController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $clientes = Cliente::query()
+            ->when($request->buscar, function ($query, $buscar) {
+                $query->where(function ($q) use ($buscar) {
+                    $q->where('nombre', 'like', "%{$buscar}%")
+                      ->orWhere('identidad', 'like', "%{$buscar}%")
+                      ->orWhere('nombre_empresa', 'like', "%{$buscar}%");
+                });
+            })
+            ->when($request->tipo_cliente, fn ($query, $tipo) => $query->where('tipo_cliente', $tipo))
+            ->when($request->estado, fn ($query, $estado) => $query->where('estado', $estado))
+            ->orderBy('nombre')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('clientes.index', compact('clientes'));
+    
     }
 
     /**

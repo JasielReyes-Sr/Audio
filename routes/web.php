@@ -5,10 +5,13 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipoController;
+use App\Http\Controllers\ClienteController;
+
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
 Route::get('/nuestros-paquetes', [LandingController::class, 'paquetes'])->name('landing.paquetes');
+Route::resource('clientes', ClienteController::class);
 
 Auth::routes(['register' => true, 'reset' => false, 'verify' => false, 'confirm' => false]);
 
