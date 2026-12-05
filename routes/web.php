@@ -6,6 +6,7 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\ServicioController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
@@ -17,4 +18,5 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('equipos', EquipoController::class);
     Route::resource('clientes', ClienteController::class);
+    Route::resource('servicios', ServicioController::class);
 });
