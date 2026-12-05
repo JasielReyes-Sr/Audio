@@ -17,7 +17,5 @@ Auth::routes(['register' => true, 'reset' => false, 'verify' => false, 'confirm'
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('equipos', EquipoController::class);
-
-    
-    
+    Route::resource('clientes', ClienteController::class);
 });

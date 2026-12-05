@@ -37,7 +37,7 @@
             </li>
             <li class="nav-item">
                 <a href="{{ route('clientes.index') }}" class="nav-link {{ request()->routeIs('clientes.*') ? 'active' : '' }}">
-            <i class="bi bi-people me-2"></i>Clientes
+                    <i class="bi bi-people me-2"></i>Clientes
                 </a>
             </li>
             <li class="nav-item">
