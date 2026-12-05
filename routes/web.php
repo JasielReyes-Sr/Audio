@@ -11,6 +11,7 @@ use App\Http\Controllers\ServicioController;
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
 Route::get('/nuestros-paquetes', [LandingController::class, 'paquetes'])->name('landing.paquetes');
+Route::resource('clientes', ClienteController::class)->only(['index']);
 
 Auth::routes(['register' => true, 'reset' => false, 'verify' => false, 'confirm' => false]);
 
