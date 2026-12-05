@@ -157,6 +157,36 @@
         </div>
     </div>
 </div>
+<div id="avisoCotizacion" class="alert alert-success position-fixed top-0 start-50 translate-middle-x mt-5 shadow d-none"
+     style="z-index: 2000;" role="alert">
+    Solicitud enviada
+</div>
+
+<script>
+    window.addEventListener('load', function () {
+        const form = document.getElementById('formCotizacion');
+        const aviso = document.getElementById('avisoCotizacion');
+        const modalEl = document.getElementById('modalCotizacion');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+           
+            bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+
+            
+            form.reset();
+
+            
+            aviso.classList.remove('d-none');
+            setTimeout(function () {
+                aviso.classList.add('d-none');
+            }, 4000);
+        });
+    });
+</script>
 @endauth
+
+
 
 @endsection
