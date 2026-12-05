@@ -2,65 +2,35 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\cliente;
-use App\Http\Requests\StoreclienteRequest;
-use App\Http\Requests\UpdateclienteRequest;
+use App\Models\Cliente;
+use Illuminate\Http\Request;
 
 class ClienteController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    
+    public function index(Request $request)
     {
-        //
-    }
+        $query = Cliente::query();
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+        if ($request->filled('buscar')) {
+            $buscar = $request->buscar;
+            $query->where(function ($q) use ($buscar) {
+                $q->where('nombre', 'like', "%$buscar%")
+                  ->orWhere('identidad', 'like', "%$buscar%")
+                  ->orWhere('nombre_empresa', 'like', "%$buscar%");
+            });
+        }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreclienteRequest $request)
-    {
-        //
-    }
+        if ($request->filled('tipo_cliente')) {
+            $query->where('tipo_cliente', $request->tipo_cliente);
+        }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(cliente $cliente)
-    {
-        //
-    }
+        if ($request->filled('estado')) {
+            $query->where('estado', $request->estado);
+        }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(cliente $cliente)
-    {
-        //
-    }
+        $clientes = $query->orderBy('nombre')->paginate(10)->withQueryString();
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateclienteRequest $request, cliente $cliente)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(cliente $cliente)
-    {
-        //
+        return view('clientes.index', compact('clientes'));
     }
 }
