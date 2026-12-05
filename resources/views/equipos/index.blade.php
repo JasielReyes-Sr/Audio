@@ -11,7 +11,6 @@
         </a>
     </div>
 
-    {{-- Búsqueda por nombre y filtro por categoría --}}
     <form method="GET" action="{{ route('equipos.index') }}" class="row g-2 mb-3">
         <div class="col-12 col-md-5">
             <input type="text" name="buscar" class="form-control"
@@ -34,7 +33,6 @@
         </div>
     </form>
 
-    {{-- Tabla --}}
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
@@ -70,6 +68,12 @@
                                 <a href="{{ route('equipos.edit', $equipo) }}" class="btn btn-sm btn-outline-primary">
                                     <i class="bi bi-pencil"></i>
                                 </a>
+                                <button type="button" class="btn btn-sm btn-outline-danger"
+                                        data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                        data-nombre="{{ $equipo->nombre }}"
+                                        data-action="{{ route('equipos.destroy', $equipo) }}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
                             </td>
                         </tr>
                     @empty
@@ -82,9 +86,42 @@
         </div>
     </div>
 
-    {{-- Paginación --}}
     <div class="mt-3">
         {{ $equipos->links('pagination::bootstrap-5') }}
     </div>
 
+    <div class="modal fade" id="modalEliminar" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Eliminar equipo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Seguro que quieres eliminar el equipo <strong id="nombreEquipo"></strong>?
+                    Esta acción no se puede deshacer.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <form method="POST" id="formEliminar">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
 @endsection
+
+@push('scripts')
+<script>
+    // Cuando se abre el modal, pone el nombre y la ruta del equipo que se va a eliminar
+    document.getElementById('modalEliminar').addEventListener('show.bs.modal', function (event) {
+        var boton = event.relatedTarget;
+        document.getElementById('nombreEquipo').textContent = boton.getAttribute('data-nombre');
+        document.getElementById('formEliminar').setAttribute('action', boton.getAttribute('data-action'));
+    });
+</script>
+@endpush
