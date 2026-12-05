@@ -10,8 +10,11 @@
         <div class="container">
             <h1 class="display-4 fw-bold">KING AUDIOVISUAL</h1>
             <p class="lead">Empresa dedicada a la producción audiovisual y creación de contenido digital.</p>
-            <a href="mailto:contacto@productora.com?subject=Solicitud de información o cotización"
-               class="btn btn-primary btn-lg">Solicitar información o cotización</a>
+            @guest
+            <a href="{{ route('login') }}" class="btn btn-primary btn-lg">Solicitar cotización</a>
+            @else
+            <button type="button" class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#modalCotizacion">Solicitar cotización</button>
+            @endguest
         </div>
     </section>
 
@@ -99,5 +102,61 @@
             <a href="https://www.tiktok.com/" target="_blank" class="btn btn-outline-dark">TikTok</a>
         </div>
     </section>
+    @auth
+<div class="modal fade" id="modalCotizacion" tabindex="-1" aria-labelledby="tituloCotizacion" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-bg-dark">
+            <form id="formCotizacion">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="tituloCotizacion">Solicitar cotización</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="cotNombre" class="form-label">Nombre</label>
+                        <input type="text" id="cotNombre" class="form-control"
+                               value="{{ auth()->user()->name }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cotCorreo" class="form-label">Correo</label>
+                        <input type="email" id="cotCorreo" class="form-control"
+                               value="{{ auth()->user()->email }}" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cotInteres" class="form-label">¿Qué te interesa?</label>
+                        <select id="cotInteres" class="form-select" required>
+                            <option value="">Selecciona una opción</option>
+                            <optgroup label="Paquetes">
+                                @foreach ($paquetes as $paquete)
+                                    <option value="Paquete: {{ $paquete->nombre }}">{{ $paquete->nombre }}</option>
+                                @endforeach
+                            </optgroup>
+                            <optgroup label="Servicios">
+                                @foreach ($servicios as $servicio)
+                                    <option value="Servicio: {{ $servicio->nombre }}">{{ $servicio->nombre }}</option>
+                                @endforeach
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cotMensaje" class="form-label">Mensaje</label>
+                        <textarea id="cotMensaje" class="form-control" rows="3" required
+                                  placeholder="Cuéntanos qué necesitas, fecha y lugar"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endauth
 
 @endsection
