@@ -44,7 +44,9 @@
                 <a href="#" class="nav-link"><i class="bi bi-camera-reels me-2"></i>Servicios</a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link"><i class="bi bi-camera me-2"></i>Equipos</a>
+                <a href="{{ route('equipos.index') }}" class="nav-link {{ request()->routeIs('equipos.*') ? 'active' : '' }}">
+                    <i class="bi bi-camera me-2"></i>Equipos
+                </a>
             </li>
             <li class="nav-item">
                 <a href="#" class="nav-link"><i class="bi bi-box-seam me-2"></i>Paquetes</a>
