@@ -2,17 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\servicio;
-use App\Http\Requests\StoreservicioRequest;
-use App\Http\Requests\UpdateservicioRequest;
+use App\Models\Servicio;
 use Illuminate\Http\Request;
-
 
 class ServicioController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public const CATEGORIAS = [
+        'Video',
+        'Fotografía',
+        'Edición',
+        'Diseño gráfico',
+        'Redes sociales',
+        'Marketing digital',
+        'Cobertura de eventos',
+    ];
+
     public function index(Request $request)
     {
         $servicios = Servicio::query()
@@ -23,22 +27,17 @@ class ServicioController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        $categorias = Servicio::select('categoria')->distinct()->orderBy('categoria')->pluck('categoria');
-
-        return view('servicios.index', compact('servicios', 'categorias'));
+        return view('servicios.index', [
+            'servicios'  => $servicios,
+            'categorias' => self::CATEGORIAS,
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        return view('servicios.create');
+        return view('servicios.create', ['categorias' => self::CATEGORIAS]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         Servicio::create($this->validarServicio($request));
@@ -47,25 +46,19 @@ class ServicioController extends Controller
             ->with('success', 'Servicio registrado correctamente.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(servicio $servicio)
+    public function show(Servicio $servicio)
     {
         return view('servicios.show', compact('servicio'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(servicio $servicio)
+    public function edit(Servicio $servicio)
     {
-        return view('servicios.edit', compact('servicio'));
+        return view('servicios.edit', [
+            'servicio'   => $servicio,
+            'categorias' => self::CATEGORIAS,
+        ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Servicio $servicio)
     {
         $servicio->update($this->validarServicio($request));
@@ -74,10 +67,7 @@ class ServicioController extends Controller
             ->with('success', 'Servicio actualizado correctamente.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(servicio $servicio)
+    public function destroy(Servicio $servicio)
     {
         $servicio->delete();
 
@@ -89,7 +79,7 @@ class ServicioController extends Controller
     {
         return $request->validate([
             'nombre'            => 'required|string|max:255',
-            'categoria'         => 'required|string|max:255',
+            'categoria'         => 'required|in:' . implode(',', self::CATEGORIAS),
             'descripcion'       => 'required|string',
             'precio_base'       => 'required|numeric|min:0',
             'duracion_estimada' => 'required|integer|min:1',
@@ -98,6 +88,7 @@ class ServicioController extends Controller
             'nombre.required'            => 'El nombre es obligatorio.',
             'nombre.max'                 => 'El nombre no puede tener más de 255 caracteres.',
             'categoria.required'         => 'La categoría es obligatoria.',
+            'categoria.in'               => 'Selecciona una categoría válida.',
             'descripcion.required'       => 'La descripción es obligatoria.',
             'precio_base.required'       => 'El precio base es obligatorio.',
             'precio_base.numeric'        => 'El precio base debe ser un número.',
