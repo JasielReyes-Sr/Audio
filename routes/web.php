@@ -10,11 +10,11 @@ use App\Http\Controllers\ClienteController;
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
 Route::get('/nuestros-paquetes', [LandingController::class, 'paquetes'])->name('landing.paquetes');
-Route::resource('clientes', ClienteController::class)->only(['index']);
 
 Auth::routes(['register' => true, 'reset' => false, 'verify' => false, 'confirm' => false]);
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('equipos', EquipoController::class);
+    Route::resource('clientes', ClienteController::class);
 });
