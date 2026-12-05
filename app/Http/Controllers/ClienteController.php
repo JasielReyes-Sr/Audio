@@ -40,6 +40,9 @@ class ClienteController extends Controller
         return view('clientes.create');
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(StoreclienteRequest $request)
     {
         Cliente::create($this->validarCliente($request));
@@ -60,6 +63,9 @@ class ClienteController extends Controller
         return view('clientes.edit', compact('cliente'));
     }
 
+    /**
+     * Update the specified resource in storage.
+     */
     public function update(UpdateclienteRequest $request, Cliente $cliente)
     {
         $cliente->update($this->validarCliente($request));
