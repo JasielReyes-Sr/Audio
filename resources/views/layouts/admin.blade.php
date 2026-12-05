@@ -41,7 +41,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link"><i class="bi bi-camera-reels me-2"></i>Servicios</a>
+                <a href="{{ route('servicios.index') }}" class="nav-link"><i class="bi bi-camera-reels me-2"></i>Servicios</a>
             </li>
             <li class="nav-item">
                 <a href="{{ route('equipos.index') }}" class="nav-link {{ request()->routeIs('equipos.*') ? 'active' : '' }}">
