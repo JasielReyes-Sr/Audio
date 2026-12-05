@@ -2,6 +2,15 @@
 
 @section('title', 'Dashboard')
 
+@push('styles')
+<style>
+    .tabla-dash { font-size: .85rem; }
+    .tabla-dash th, .tabla-dash td { padding: .3rem .6rem; }
+    .fila-extra { display: none; }
+    .abierta .fila-extra { display: table-row; }
+</style>
+@endpush
+
 @section('content')
     <h1 class="h3 mb-1">Dashboard</h1>
     <p class="text-muted mb-4">Bienvenido, {{ auth()->user()->name }}.</p>
@@ -23,17 +32,161 @@
         @foreach ($tarjetas as [$titulo, $valor, $icono, $color])
             <div class="col-12 col-sm-6 col-xl-3">
                 <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body d-flex align-items-center">
-                        <div class="rounded-3 text-bg-{{ $color }} p-3 me-3 fs-4">
+                    <div class="card-body d-flex align-items-center py-2">
+                        <div class="rounded-3 text-bg-{{ $color }} p-2 me-3 fs-5">
                             <i class="bi {{ $icono }}"></i>
                         </div>
                         <div>
                             <div class="text-muted small">{{ $titulo }}</div>
-                            <div class="fs-4 fw-semibold">{{ $valor }}</div>
+                            <div class="fs-5 fw-semibold">{{ $valor }}</div>
                         </div>
                     </div>
                 </div>
             </div>
         @endforeach
     </div>
+
+    <div class="row g-3 mt-1">
+
+        <div class="col-12 col-lg-6 col-xl-4">
+            <div class="card shadow-sm h-100 bloque-tabla">
+                <div class="card-header fw-semibold small py-2">Proyectos registrados por mes</div>
+                <table class="table table-sm tabla-dash mb-0">
+                    <thead><tr><th>Mes</th><th class="text-end">Proyectos</th></tr></thead>
+                    <tbody>
+                        @forelse ($proyectosPorMes as $fila)
+                            <tr class="{{ $loop->iteration > 5 ? 'fila-extra' : '' }}">
+                                <td>{{ $fila->mes }}</td><td class="text-end">{{ $fila->total }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="text-center text-muted">Sin datos</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if ($proyectosPorMes->count() > 5)
+                    <button type="button" class="btn btn-link btn-sm btn-ver-mas">Ver más</button>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-4">
+            <div class="card shadow-sm h-100 bloque-tabla">
+                <div class="card-header fw-semibold small py-2">Ingresos por mes</div>
+                <table class="table table-sm tabla-dash mb-0">
+                    <thead><tr><th>Mes</th><th class="text-end">Ingresos</th></tr></thead>
+                    <tbody>
+                        @forelse ($ingresosPorMes as $fila)
+                            <tr class="{{ $loop->iteration > 5 ? 'fila-extra' : '' }}">
+                                <td>{{ $fila->mes }}</td><td class="text-end">{{ number_format($fila->total, 2) }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="text-center text-muted">Sin datos</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if ($ingresosPorMes->count() > 5)
+                    <button type="button" class="btn btn-link btn-sm btn-ver-mas">Ver más</button>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-4">
+            <div class="card shadow-sm h-100 bloque-tabla">
+                <div class="card-header fw-semibold small py-2">Proyectos por estado</div>
+                <table class="table table-sm tabla-dash mb-0">
+                    <thead><tr><th>Estado</th><th class="text-end">Proyectos</th></tr></thead>
+                    <tbody>
+                        @forelse ($proyectosPorEstado as $fila)
+                            <tr class="{{ $loop->iteration > 5 ? 'fila-extra' : '' }}">
+                                <td>{{ $fila->estado }}</td><td class="text-end">{{ $fila->total }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="text-center text-muted">Sin datos</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if ($proyectosPorEstado->count() > 5)
+                    <button type="button" class="btn btn-link btn-sm btn-ver-mas">Ver más</button>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-4">
+            <div class="card shadow-sm h-100 bloque-tabla">
+                <div class="card-header fw-semibold small py-2">Top clientes con más proyectos</div>
+                <table class="table table-sm tabla-dash mb-0">
+                    <thead><tr><th>Cliente</th><th class="text-end">Proyectos</th></tr></thead>
+                    <tbody>
+                        @forelse ($topClientes as $cliente)
+                            <tr class="{{ $loop->iteration > 5 ? 'fila-extra' : '' }}">
+                                <td>{{ $cliente->nombre }}</td><td class="text-end">{{ $cliente->proyectos_count }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="text-center text-muted">Sin datos</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if ($topClientes->count() > 5)
+                    <button type="button" class="btn btn-link btn-sm btn-ver-mas">Ver más</button>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-4">
+            <div class="card shadow-sm h-100 bloque-tabla">
+                <div class="card-header fw-semibold small py-2">Últimos proyectos</div>
+                <table class="table table-sm tabla-dash mb-0">
+                    <thead><tr><th>Proyecto</th><th>Cliente</th><th>Estado</th></tr></thead>
+                    <tbody>
+                        @forelse ($ultimosProyectos as $proyecto)
+                            <tr class="{{ $loop->iteration > 5 ? 'fila-extra' : '' }}">
+                                <td>{{ $proyecto->nombre_proyecto }}</td>
+                                <td>{{ $proyecto->cliente->nombre ?? '-' }}</td>
+                                <td>{{ $proyecto->estado }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="text-center text-muted">Sin datos</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if ($ultimosProyectos->count() > 5)
+                    <button type="button" class="btn btn-link btn-sm btn-ver-mas">Ver más</button>
+                @endif
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6 col-xl-4">
+            <div class="card shadow-sm h-100 bloque-tabla">
+                <div class="card-header fw-semibold small py-2">Servicios más contratados</div>
+                <table class="table table-sm tabla-dash mb-0">
+                    <thead><tr><th>Servicio</th><th class="text-end">Veces</th></tr></thead>
+                    <tbody>
+                        @forelse ($serviciosMasContratados as $servicio)
+                            <tr class="{{ $loop->iteration > 5 ? 'fila-extra' : '' }}">
+                                <td>{{ $servicio->nombre }}</td><td class="text-end">{{ $servicio->proyectos_count }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="text-center text-muted">Sin datos</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if ($serviciosMasContratados->count() > 5)
+                    <button type="button" class="btn btn-link btn-sm btn-ver-mas">Ver más</button>
+                @endif
+            </div>
+        </div>
+
+    </div>
 @endsection
+
+@push('scripts')
+<script>
+    document.querySelectorAll('.btn-ver-mas').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const bloque = btn.closest('.bloque-tabla');
+            bloque.classList.toggle('abierta');
+            btn.textContent = bloque.classList.contains('abierta') ? 'Ver menos' : 'Ver más';
+        });
+    });
+</script>
+@endpush
