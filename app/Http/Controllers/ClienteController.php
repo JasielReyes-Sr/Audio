@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\StoreclienteRequest;
-use App\Http\Requests\UpdateclienteRequest;
+
 use App\Models\Cliente;
 use Illuminate\Http\Request;
 
