@@ -44,7 +44,7 @@ class ClienteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreclienteRequest $request)
+    public function store(Request $request)
     {
         Cliente::create($this->validarCliente($request));
 
@@ -73,7 +73,7 @@ class ClienteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateclienteRequest $request, cliente $cliente)
+    public function update(Request $request, Cliente $cliente)
     {
         $cliente->update($this->validarCliente($request));
 
