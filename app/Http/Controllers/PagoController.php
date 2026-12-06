@@ -5,16 +5,21 @@ namespace App\Http\Controllers;
 use App\Http\Requests\PagoRequest;
 use App\Models\pago;
 use App\Models\proyecto;
+use Illuminate\Http\Request;
 
 class PagoController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $pagos = pago::with('proyecto.cliente')
+            ->when($request->proyecto_id, fn ($q, $id) => $q->where('proyecto_id', $id))
             ->orderBy('fecha_pago', 'desc')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
 
-        return view('pagos.index', compact('pagos'));
+        $proyectos = proyecto::with('cliente')->orderBy('nombre_proyecto')->get();
+
+        return view('pagos.index', compact('pagos', 'proyectos'));
     }
 
     public function create()
