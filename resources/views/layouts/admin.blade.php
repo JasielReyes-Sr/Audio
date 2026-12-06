@@ -49,7 +49,9 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link"><i class="bi bi-box-seam me-2"></i>Paquetes</a>
+                <a href="{{ route('paquetes.index') }}" class="nav-link {{ request()->routeIs('paquetes.*') ? 'active' : '' }}">
+                    <i class="bi bi-box-seam me-2"></i>Paquetes
+                </a>
             </li>
             <li class="nav-item">
                 <a href="#" class="nav-link"><i class="bi bi-film me-2"></i>Proyectos</a>
