@@ -47,6 +47,27 @@
     </div>
 
     <div class="row g-3 mt-1">
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header fw-semibold small py-2">Proyectos por mes</div>
+                <div class="card-body"><canvas id="graficoProyectosMes" height="200"></canvas></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header fw-semibold small py-2">Ingresos por mes</div>
+                <div class="card-body"><canvas id="graficoIngresosMes" height="200"></canvas></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header fw-semibold small py-2">Proyectos por estado</div>
+                <div class="card-body"><canvas id="graficoEstados" height="200"></canvas></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
 
         <div class="col-12 col-lg-6 col-xl-4">
             <div class="card shadow-sm h-100 bloque-tabla">
@@ -180,6 +201,7 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <script>
     document.querySelectorAll('.btn-ver-mas').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -187,6 +209,33 @@
             bloque.classList.toggle('abierta');
             btn.textContent = bloque.classList.contains('abierta') ? 'Ver menos' : 'Ver más';
         });
+    });
+
+    new Chart(document.getElementById('graficoProyectosMes'), {
+        type: 'bar',
+        data: {
+            labels: @json($proyectosPorMes->pluck('mes')),
+            datasets: [{ label: 'Proyectos', data: @json($proyectosPorMes->pluck('total')), backgroundColor: '#0d6efd' }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+
+    new Chart(document.getElementById('graficoIngresosMes'), {
+        type: 'line',
+        data: {
+            labels: @json($ingresosPorMes->pluck('mes')),
+            datasets: [{ label: 'Ingresos', data: @json($ingresosPorMes->pluck('total')), borderColor: '#198754', tension: 0.3 }]
+        },
+        options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    new Chart(document.getElementById('graficoEstados'), {
+        type: 'doughnut',
+        data: {
+            labels: @json($proyectosPorEstado->pluck('estado')),
+            datasets: [{ data: @json($proyectosPorEstado->pluck('total')),
+                backgroundColor: ['#ffc107', '#0dcaf0', '#6f42c1', '#198754', '#dc3545'] }]
+        }
     });
 </script>
 @endpush
