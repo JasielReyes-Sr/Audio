@@ -61,7 +61,9 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link"><i class="bi bi-cash-coin me-2"></i>Pagos</a>
+                <a href="{{ route('pagos.index') }}" class="nav-link {{ request()->routeIs('pagos.*') ? 'active' : '' }}">
+                    <i class="bi bi-cash-coin me-2"></i>Pagos
+                </a>
             </li>
         </ul>
 

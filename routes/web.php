@@ -9,6 +9,7 @@ use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\PaqueteController;
 use App\Http\Controllers\ProyectoController;
+use App\Http\Controllers\PagoController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
@@ -24,4 +25,5 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('paquetes', PaqueteController::class)->except('show');
     Route::patch('proyectos/{proyecto}/estado', [ProyectoController::class, 'cambiarEstado'])->name('proyectos.estado');
     Route::resource('proyectos', ProyectoController::class);
+    Route::resource('pagos', PagoController::class)->except('show');
 });
