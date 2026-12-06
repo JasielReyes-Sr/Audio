@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ServicioController;
+use App\Http\Controllers\ProyectoController;
 
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/nuestros-servicios', [LandingController::class, 'servicios'])->name('landing.servicios');
@@ -20,4 +21,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('equipos', EquipoController::class);
     Route::resource('clientes', ClienteController::class);
     Route::resource('servicios', ServicioController::class);
+    Route::patch('proyectos/{proyecto}/estado', [ProyectoController::class, 'cambiarEstado'])->name('proyectos.estado');
+    Route::resource('proyectos', ProyectoController::class);
 });
